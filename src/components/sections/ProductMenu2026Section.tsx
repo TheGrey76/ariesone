@@ -1,12 +1,7 @@
-import { useInView } from "react-intersection-observer";
 import { Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const ProductMenu2026Section = () => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
 
   const handleDownloadPDF = () => {
     // Placeholder for PDF download functionality
@@ -14,9 +9,7 @@ const ProductMenu2026Section = () => {
   };
 
   return (
-    <section 
-      ref={ref}
-      className="relative py-24 overflow-hidden bg-gradient-to-br from-[#0A1628] via-[#0D2847] to-[#1a3a5c]"
+    <section className="relative py-24 overflow-hidden bg-gradient-to-br from-[#0A1628] via-[#0D2847] to-[#1a3a5c]"
     >
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-10">
@@ -26,7 +19,7 @@ const ProductMenu2026Section = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className={`text-center mb-16 transition-all duration-1000 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="text-center mb-16">
           <div className="mb-6">
             <h2 className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-teal-400 to-blue-500 bg-clip-text text-transparent mb-2">
               AIRES
@@ -49,7 +42,7 @@ const ProductMenu2026Section = () => {
         </div>
 
         {/* Private Equity Section */}
-        <div className={`mb-20 transition-all duration-1000 delay-200 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="mb-20">
           <div className="mb-8">
             <h4 className="text-3xl font-bold text-teal-400 mb-2">1. Private Equity</h4>
             <p className="text-white/70 text-lg">Focus: Resilienza, Crescita Tecnologica, Mercati Secondari</p>
@@ -137,7 +130,7 @@ const ProductMenu2026Section = () => {
         </div>
 
         {/* Hedge Funds Section */}
-        <div className={`mb-20 transition-all duration-1000 delay-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="mb-20">
           <div className="mb-8">
             <h4 className="text-3xl font-bold text-teal-400 mb-2">2. Hedge Funds & Liquid Alternatives</h4>
             <p className="text-white/70 text-lg">Focus: Gestione della Volatilità, Strategie Macro, Asset Reali</p>
@@ -239,7 +232,7 @@ const ProductMenu2026Section = () => {
         </div>
 
         {/* Cross-Sector Themes */}
-        <div className={`transition-all duration-1000 delay-400 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div>
           <div className="mb-8">
             <h4 className="text-3xl font-bold text-teal-400 mb-2">3. Cross-Sector Themes 2026</h4>
             <p className="text-white/70 text-lg">Focus: Digitalizzazione, Sostenibilità, Convergenza del Credito</p>
@@ -264,7 +257,7 @@ const ProductMenu2026Section = () => {
         </div>
 
         {/* Contact CTA */}
-        <div className={`text-center mt-16 transition-all duration-1000 delay-500 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="text-center mt-16">
           <p className="text-white/70 text-lg mb-6">
             Interessato ad approfondire le nostre strategie di investimento?
           </p>

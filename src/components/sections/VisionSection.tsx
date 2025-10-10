@@ -1,15 +1,8 @@
-import { useInView } from "react-intersection-observer";
 import { Brain, Zap, Users } from "lucide-react";
 
 const VisionSection = () => {
-  const { ref, inView } = useInView({ threshold: 0.1 });
-
   return (
-    <section 
-      ref={ref}
-      className={`py-20 px-4 bg-background transition-all duration-700 transform ${
-        inView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-      }`}
+    <section className="py-20 px-4 bg-background"
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
