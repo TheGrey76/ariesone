@@ -38,11 +38,8 @@ function App() {
           <Toaster />
           <Sonner />
           <Router>
-            <div className="min-h-screen flex flex-col">
-              <Navigation isDevelopment={isDevelopment} />
-              <main className="flex-grow">
-                <Routes>
-                  <Route path="/" element={<AiresLanding />} />
+            <Routes>
+              <Route path="/" element={<AiresLanding />} />
                   <Route path="/old" element={<Index />} />
                   <Route path="/privacy" element={<PrivacyPolicy />} />
                   <Route path="/terms" element={<Terms />} />
@@ -83,12 +80,17 @@ function App() {
                       />
                     </>
                   )}
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-              </main>
-              <Footer />
-              <ScrollToTop />
-            </div>
+              <Route path="*" element={
+                <div className="min-h-screen flex flex-col">
+                  <Navigation isDevelopment={isDevelopment} />
+                  <main className="flex-grow">
+                    <Navigate to="/" replace />
+                  </main>
+                  <Footer />
+                </div>
+              } />
+            </Routes>
+            <ScrollToTop />
           </Router>
         </TooltipProvider>
       </AuthProvider>
