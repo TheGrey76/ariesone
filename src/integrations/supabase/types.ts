@@ -7,13 +7,64 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "12.2.12 (cd3cf9e)"
   }
   public: {
     Tables: {
+      assessment_bookings: {
+        Row: {
+          client_type: string
+          contact_email: string
+          contact_name: string
+          contact_phone: string | null
+          contact_role: string
+          created_at: string
+          fundraising_target: string
+          id: string
+          key_metrics: string | null
+          lp_preferences: string | null
+          materials: string | null
+          status: string
+          timeline: string
+          updated_at: string
+        }
+        Insert: {
+          client_type: string
+          contact_email: string
+          contact_name: string
+          contact_phone?: string | null
+          contact_role: string
+          created_at?: string
+          fundraising_target: string
+          id?: string
+          key_metrics?: string | null
+          lp_preferences?: string | null
+          materials?: string | null
+          status?: string
+          timeline: string
+          updated_at?: string
+        }
+        Update: {
+          client_type?: string
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string | null
+          contact_role?: string
+          created_at?: string
+          fundraising_target?: string
+          id?: string
+          key_metrics?: string | null
+          lp_preferences?: string | null
+          materials?: string | null
+          status?: string
+          timeline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       brochure_downloads: {
         Row: {
           company: string | null
@@ -22,6 +73,7 @@ export type Database = {
           full_name: string
           id: string
           phone: string | null
+          request_type: string | null
           role: string | null
           updated_at: string
         }
@@ -32,6 +84,7 @@ export type Database = {
           full_name: string
           id?: string
           phone?: string | null
+          request_type?: string | null
           role?: string | null
           updated_at?: string
         }
@@ -42,7 +95,191 @@ export type Database = {
           full_name?: string
           id?: string
           phone?: string | null
+          request_type?: string | null
           role?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      contact_inquiries: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          id: string
+          inquiry_type: string
+          message: string
+          name: string
+          phone: string | null
+          status: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          inquiry_type: string
+          message: string
+          name: string
+          phone?: string | null
+          status?: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          inquiry_type?: string
+          message?: string
+          name?: string
+          phone?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      email_campaigns: {
+        Row: {
+          campaign_name: string
+          content: string
+          created_at: string
+          failed_sends: number
+          filter_intermediary: string | null
+          filter_region: string | null
+          id: string
+          recipient_count: number
+          sent_at: string | null
+          sent_by: string | null
+          status: string
+          subject: string
+          successful_sends: number
+        }
+        Insert: {
+          campaign_name: string
+          content: string
+          created_at?: string
+          failed_sends?: number
+          filter_intermediary?: string | null
+          filter_region?: string | null
+          id?: string
+          recipient_count?: number
+          sent_at?: string | null
+          sent_by?: string | null
+          status?: string
+          subject: string
+          successful_sends?: number
+        }
+        Update: {
+          campaign_name?: string
+          content?: string
+          created_at?: string
+          failed_sends?: number
+          filter_intermediary?: string | null
+          filter_region?: string | null
+          id?: string
+          recipient_count?: number
+          sent_at?: string | null
+          sent_by?: string | null
+          status?: string
+          subject?: string
+          successful_sends?: number
+        }
+        Relationships: []
+      }
+      financial_advisers: {
+        Row: {
+          age: number | null
+          birth_date: string | null
+          city: string | null
+          created_at: string
+          email: string | null
+          first_name: string
+          full_name: string
+          id: string
+          intermediary: string | null
+          last_name: string
+          linkedin_url: string | null
+          phone: string | null
+          portfolio: string | null
+          province: string | null
+          region: string | null
+          role: string | null
+          updated_at: string
+        }
+        Insert: {
+          age?: number | null
+          birth_date?: string | null
+          city?: string | null
+          created_at?: string
+          email?: string | null
+          first_name: string
+          full_name: string
+          id?: string
+          intermediary?: string | null
+          last_name: string
+          linkedin_url?: string | null
+          phone?: string | null
+          portfolio?: string | null
+          province?: string | null
+          region?: string | null
+          role?: string | null
+          updated_at?: string
+        }
+        Update: {
+          age?: number | null
+          birth_date?: string | null
+          city?: string | null
+          created_at?: string
+          email?: string | null
+          first_name?: string
+          full_name?: string
+          id?: string
+          intermediary?: string | null
+          last_name?: string
+          linkedin_url?: string | null
+          phone?: string | null
+          portfolio?: string | null
+          province?: string | null
+          region?: string | null
+          role?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fundraising_report_requests: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          full_name: string
+          fund_type: string | null
+          id: string
+          message: string | null
+          role: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          fund_type?: string | null
+          id?: string
+          message?: string | null
+          role?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          fund_type?: string | null
+          id?: string
+          message?: string | null
+          role?: string | null
+          status?: string
           updated_at?: string
         }
         Relationships: []
@@ -80,6 +317,279 @@ export type Database = {
         }
         Relationships: []
       }
+      gp_call_requests: {
+        Row: {
+          created_at: string
+          email: string
+          firm: string
+          fund_in_market: string | null
+          id: string
+          message: string | null
+          name: string
+          preferred_timezone: string | null
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          firm: string
+          fund_in_market?: string | null
+          id?: string
+          message?: string | null
+          name: string
+          preferred_timezone?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          firm?: string
+          fund_in_market?: string | null
+          id?: string
+          message?: string | null
+          name?: string
+          preferred_timezone?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      gp_registrations: {
+        Row: {
+          aum_bracket: string
+          created_at: string
+          firm_name: string
+          firm_website: string | null
+          first_name: string
+          id: string
+          last_name: string
+          main_fund_in_market: string | null
+          primary_strategy: string[]
+          role: string
+          updated_at: string
+          user_id: string | null
+          welcome_email_sent: boolean
+          work_email: string
+        }
+        Insert: {
+          aum_bracket: string
+          created_at?: string
+          firm_name: string
+          firm_website?: string | null
+          first_name: string
+          id?: string
+          last_name: string
+          main_fund_in_market?: string | null
+          primary_strategy: string[]
+          role: string
+          updated_at?: string
+          user_id?: string | null
+          welcome_email_sent?: boolean
+          work_email: string
+        }
+        Update: {
+          aum_bracket?: string
+          created_at?: string
+          firm_name?: string
+          firm_website?: string | null
+          first_name?: string
+          id?: string
+          last_name?: string
+          main_fund_in_market?: string | null
+          primary_strategy?: string[]
+          role?: string
+          updated_at?: string
+          user_id?: string | null
+          welcome_email_sent?: boolean
+          work_email?: string
+        }
+        Relationships: []
+      }
+      lp_registrations: {
+        Row: {
+          areas_of_interest: string[] | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          investor_type: string | null
+          jurisdiction: string | null
+          message: string | null
+          organization: string
+          role: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          areas_of_interest?: string[] | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          investor_type?: string | null
+          jurisdiction?: string | null
+          message?: string | null
+          organization: string
+          role?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          areas_of_interest?: string[] | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          investor_type?: string | null
+          jurisdiction?: string | null
+          message?: string | null
+          organization?: string
+          role?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      network_profiles: {
+        Row: {
+          account_type: string
+          avatar_url: string | null
+          company: string | null
+          created_at: string
+          description: string | null
+          email: string
+          funding_amount: string | null
+          funding_stage: string | null
+          geographic_focus: string | null
+          id: string
+          investment_range: string | null
+          investment_stage: string | null
+          linkedin: string | null
+          name: string
+          pitch_deck: string | null
+          portfolio_size: string | null
+          profile_complete: boolean | null
+          revenue: string | null
+          sector: string | null
+          team_size: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          account_type: string
+          avatar_url?: string | null
+          company?: string | null
+          created_at?: string
+          description?: string | null
+          email: string
+          funding_amount?: string | null
+          funding_stage?: string | null
+          geographic_focus?: string | null
+          id?: string
+          investment_range?: string | null
+          investment_stage?: string | null
+          linkedin?: string | null
+          name: string
+          pitch_deck?: string | null
+          portfolio_size?: string | null
+          profile_complete?: boolean | null
+          revenue?: string | null
+          sector?: string | null
+          team_size?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          account_type?: string
+          avatar_url?: string | null
+          company?: string | null
+          created_at?: string
+          description?: string | null
+          email?: string
+          funding_amount?: string | null
+          funding_stage?: string | null
+          geographic_focus?: string | null
+          id?: string
+          investment_range?: string | null
+          investment_stage?: string | null
+          linkedin?: string | null
+          name?: string
+          pitch_deck?: string | null
+          portfolio_size?: string | null
+          profile_complete?: boolean | null
+          revenue?: string | null
+          sector?: string | null
+          team_size?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          subscribed: boolean
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          subscribed?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          subscribed?: boolean
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          amount: number
+          bank_reference: string | null
+          created_at: string
+          currency: string
+          id: string
+          payment_method: string
+          product_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          bank_reference?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_method?: string
+          product_type?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          bank_reference?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_method?: string
+          product_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company: string | null
@@ -104,6 +614,54 @@ export type Database = {
           id?: string
           role?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      sent_newsletters: {
+        Row: {
+          content: string
+          created_at: string
+          cta_link: string | null
+          cta_text: string | null
+          failed_sends: number
+          heading: string
+          id: string
+          preheader: string | null
+          recipients_count: number
+          sent_at: string
+          sent_by: string | null
+          subject: string
+          successful_sends: number
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          cta_link?: string | null
+          cta_text?: string | null
+          failed_sends?: number
+          heading: string
+          id?: string
+          preheader?: string | null
+          recipients_count?: number
+          sent_at?: string
+          sent_by?: string | null
+          subject: string
+          successful_sends?: number
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          cta_link?: string | null
+          cta_text?: string | null
+          failed_sends?: number
+          heading?: string
+          id?: string
+          preheader?: string | null
+          recipients_count?: number
+          sent_at?: string
+          sent_by?: string | null
+          subject?: string
+          successful_sends?: number
         }
         Relationships: []
       }
@@ -152,15 +710,43 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_current_user_role: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -287,6 +873,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
