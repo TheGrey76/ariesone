@@ -13,13 +13,13 @@ const AiresLanding = () => {
 
         {/* Message */}
         <div className="space-y-6">
-          <h1 className="text-2xl md:text-4xl lg:text-5xl font-heading font-medium text-foreground leading-relaxed tracking-tight">
+          <h1 className="text-2xl md:text-4xl lg:text-5xl font-heading font-medium leading-relaxed tracking-tight bg-gradient-to-r from-aires-blue via-aires-teal to-aires-green bg-clip-text text-transparent">
             AIRES DATA DRIVEN DECISIONS has been fully merged into{" "}
             <a 
               href="https://www.aries76.com" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-primary hover:underline transition-all inline-block font-semibold"
+              className="bg-gradient-to-r from-aires-blue via-aires-teal to-aires-green bg-clip-text text-transparent hover:opacity-80 transition-all inline-block font-semibold underline decoration-aires-blue"
             >
               Aries76 Ltd
             </a>
